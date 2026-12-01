@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "id": "codearts",
-  "kind": "channel",
   "model": "codearts/glm-5.3-flash",
   "live_model": "codearts/glm-5.3-flash",
   "auth": {
