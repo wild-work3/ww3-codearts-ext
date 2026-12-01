@@ -45,16 +45,14 @@ func Manifest() meta.Manifest {
 		Name:            "华为云 CodeArts Agent",
 		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "CodeArts", Config: map[string]any{}}},
 		Version:         "1.0.0",
-		Kind:            "channel",
 		Protocol: meta.ProtocolRng{
 			Min: 1,
 			Max: 1,
 		},
 		Execution: meta.Execution{
-			Control:            plugin.ModeCall,
-			Conversation:       plugin.ModeCall,
-			MaxWorkers:         4,
-			IdleTimeoutSeconds: 0,
+			Control:      plugin.ModeCall,
+			Conversation: plugin.ModeCall,
+			MaxWorkers:   4,
 		},
 		Capabilities: meta.Capabilities{
 			Control: []string{
@@ -86,22 +84,22 @@ func NewDaemon(dataDir string) *Daemon {
 		dataDir: dataDir,
 		store:   codearts.NewStore(dataDir),
 		flow:    codearts.NewFlowStore(dataDir),
-		stat:    stat.Open(dataDir),
+		stat:    stat.OpenFor(dataDir, PluginID),
 	}
 }
 
 // Serve 以指定模式服务协议（call = 单次调用，stdio = 长驻）。
-func Serve(ctx context.Context, mode, dataDir string, in io.Reader, out io.Writer) error {
+func Serve(ctx context.Context, dataDir string, in io.Reader, out io.Writer) error {
 	codearts.Logf = logf
 	d := NewDaemon(dataDir)
 	if d.flow != nil {
 		d.flow.GC()
 	}
 	r := registry(d)
-	if mode == plugin.ModeCall {
-		return r.ServeOnce(ctx, in, out)
-	}
-	return r.ServeStdio(ctx, in, out)
+	// W3-59：请求/响应落盘（WW3_TRACE=1 时生效）。
+	r.SetTrace(cli.Trace(dataDir, PluginID))
+	_ = plugin.ModeCall // 唯一形态（W3-65）：control/conversation 都只走 call
+	return r.ServeOnce(ctx, in, out)
 }
 
 // registry 组装方法表。
