@@ -11,7 +11,7 @@ import (
 	"io"
 	"strings"
 
-	"wild-work3/codearts-ext/internal/protocol/chat"
+	"github.com/wild-work3/ww3-protocol/chat"
 )
 
 // Emitter 把一条流式事件推给下游。

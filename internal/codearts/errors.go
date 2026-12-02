@@ -9,7 +9,7 @@ import (
 	"errors"
 	"strings"
 
-	"wild-work3/codearts-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // kindNone 表示「无错误分类」（Classify 的兜底返回）。

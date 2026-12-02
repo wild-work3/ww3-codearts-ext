@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"wild-work3/codearts-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // PKCEVerifierBytes PKCE code_verifier 的随机字节数（协议 §2.2：48 字节 base64url）。

@@ -20,7 +20,7 @@ import (
 	"strings"
 	"time"
 
-	"wild-work3/codearts-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // modelEntry 归一化后的模型条目（静态兜底与远端目录共用同一形状）。

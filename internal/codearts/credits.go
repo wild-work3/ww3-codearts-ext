@@ -25,8 +25,8 @@ import (
 	"strconv"
 	"strings"
 
-	"wild-work3/codearts-ext/internal/protocol/errkind"
-	"wild-work3/codearts-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // flexFloat 兼容上游把数值写成字符串（"800.00"）或数字两种形态。

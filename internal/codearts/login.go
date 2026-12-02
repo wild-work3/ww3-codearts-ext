@@ -32,7 +32,7 @@ import (
 	"sync"
 	"time"
 
-	"wild-work3/codearts-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // ErrPending 表示登录流程尚未拿到授权码（上层应继续轮询）。

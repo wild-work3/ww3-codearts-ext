@@ -26,7 +26,7 @@ import (
 	"strings"
 	"time"
 
-	"wild-work3/codearts-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // benefitLoc benefit 免费额度的墙钟口径：**UTC+8 自然日**（协议 §2.6(a)）。

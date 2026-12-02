@@ -16,14 +16,14 @@ import (
 	"time"
 
 	"wild-work3/codearts-ext/internal/codearts"
-	"wild-work3/codearts-ext/internal/protocol/authflow"
-	"wild-work3/codearts-ext/internal/protocol/chat"
-	"wild-work3/codearts-ext/internal/protocol/cli"
-	"wild-work3/codearts-ext/internal/protocol/errkind"
-	"wild-work3/codearts-ext/internal/protocol/jsonl"
-	"wild-work3/codearts-ext/internal/protocol/meta"
-	"wild-work3/codearts-ext/internal/protocol/plugin"
-	"wild-work3/codearts-ext/internal/protocol/stat"
+	"github.com/wild-work3/ww3-protocol/authflow"
+	"github.com/wild-work3/ww3-protocol/chat"
+	"github.com/wild-work3/ww3-protocol/cli"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/jsonl"
+	"github.com/wild-work3/ww3-protocol/meta"
+	"github.com/wild-work3/ww3-protocol/plugin"
+	"github.com/wild-work3/ww3-protocol/stat"
 )
 
 // PluginID 渠道标识（也是模型前缀与凭据文件名前缀）。
