@@ -44,7 +44,7 @@ func Manifest() meta.Manifest {
 		ID:              PluginID,
 		Name:            "华为云 CodeArts Agent",
 		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "CodeArts", Config: map[string]any{}}},
-		Version:         "1.0.1",
+		Version:         "1.0.2",
 		Protocol: meta.ProtocolRng{
 			Min: 1,
 			Max: 1,
@@ -58,7 +58,7 @@ func Manifest() meta.Manifest {
 			Control: []string{
 				"config.schema", "config.get", "config.set",
 				"auth.methods", "auth.begin", "auth.status", "auth.finish", "auth.cancel",
-				"accounts.list", "accounts.resource_detail", "accounts.refresh", "accounts.checkin",
+				"accounts.list", "accounts.resource_detail", "accounts.refresh", "rewards.claim",
 				"models.list", "credits.get", "stats.get",
 				"health.check", "ping",
 			},
@@ -130,7 +130,7 @@ func registry(d *Daemon) *plugin.Registry {
 	r.Handle("accounts.list", d.accountsList)
 	r.Handle("accounts.resource_detail", d.resourceDetail)
 	r.Handle("accounts.refresh", d.accountRefresh)
-	r.Handle("accounts.checkin", d.accountCheckin)
+	r.Handle("rewards.claim", d.accountCheckin)
 
 	r.Handle("models.list", d.modelsList)
 	r.Handle("credits.get", d.creditsGet)
